@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Welcome, {{ user.name }}!</h2>
+    <p>Here is the team's attendance status for today.</p>
+
+    <div class="card">
+        <div class="card-header">
+            Team Attendance
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>User Name</th>
+                        <th>Assigned Shift</th>
+                        <th>Login Status</th>
+                        <th>Login Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, shift, status, login_time in team_status %}
+                    <tr>
+                        <td>{{ name }}</td>
+                        <td>{{ shift or 'Not Assigned' }}</td>
+                        <td>
+                            {% if status == 'Logged In' %}
+                                <span class="badge bg-success">Logged In</span>
+                            {% elif status == 'Logged Out' %}
+                                <span class="badge bg-secondary">Logged Out</span>
+                            {% else %}
+                                <span class="badge bg-light text-dark">Offline</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ login_time.strftime('%Y-%m-%d %H:%M:%S') if login_time else 'N/A' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">No team data available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

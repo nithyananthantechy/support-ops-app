@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Roster{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Manage Team Roster</h2>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            Assign New Shift
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('roster.roster') }}">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label for="user_id" class="form-label">Select User</label>
+                        <select class="form-select" id="user_id" name="user_id" required>
+                            {% for u in users %}
+                                <option value="{{ u.id }}">{{ u.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="shift_name" class="form-label">Shift</label>
+                        <select class="form-select" id="shift_name" name="shift_name" required>
+                            <option value="Morning">Morning</option>
+                            <option value="Evening">Evening</option>
+                            <option value="Night">Night</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="start_time" class="form-label">Start Time</label>
+                        <input type="time" class="form-control" id="start_time" name="start_time" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="end_time" class="form-label">End Time</label>
+                        <input type="time" class="form-control" id="end_time" name="end_time" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="date" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="date" name="date" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Assign Shift</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            Upcoming Shifts
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>Shift</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for shift in shifts %}
+                    <tr>
+                        <td>{{ shift.user.name }}</td>
+                        <td>{{ shift.date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ shift.shift_name }}</td>
+                        <td>{{ shift.start_time.strftime('%H:%M') }}</td>
+                        <td>{{ shift.end_time.strftime('%H:%M') }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No shifts assigned yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
